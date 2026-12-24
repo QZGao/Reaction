@@ -161,14 +161,16 @@ export async function getDiscussionToolsLookup(options?: DiscussionToolsLookupOp
 
 	try {
 		const userLang = mw.config.get("wgUserLanguage") as string | undefined;
-		const params: Record<string, string | number | boolean | undefined> = {
+		const params: Record<string, string | number | boolean> = {
 			action: "discussiontoolspageinfo",
 			format: "json",
 			prop: "threaditemshtml",
 			page,
 			formatversion: 2,
-			uselang: userLang,
 		};
+		if (userLang !== undefined) {
+			params.uselang = userLang;
+		}
 		if (revisionId && revisionId > 0) {
 			params.oldid = revisionId;
 		}
