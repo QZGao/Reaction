@@ -16,8 +16,8 @@ export type RichMessageSegment =
 	| { type: 'text'; text: string }
 	| { type: 'link'; text: string; href: string };
 
-let fallbackLocale: LocaleCode = "en" as LocaleCode;
-let activeLocale: LocaleCode = "en" as LocaleCode;
+let fallbackLocale: LocaleCode = "en";
+let activeLocale: LocaleCode = "en";
 const REACTION_PREFIX = "[Reaction] ";
 
 export interface EmojiI18nData {
@@ -101,7 +101,7 @@ function resolveFallbackLocale(): LocaleCode {
 	}
 	const locales = Object.keys(catalogues).filter(isSupportedLocale);
 	if (locales.length === 0) {
-		return 'en' as LocaleCode;
+		return 'en';
 	}
 	return locales[0];
 }

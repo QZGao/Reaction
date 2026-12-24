@@ -153,7 +153,7 @@ function buildLookup(comments: ThreadCommentMetadata[]): DiscussionToolsLookup {
  */
 export async function getDiscussionToolsLookup(options?: DiscussionToolsLookupOptions): Promise<DiscussionToolsLookup | null> {
 	const page = options?.page ?? state.pageName;
-	const revisionId = options?.revisionId ?? ((mw.config.get("wgRevisionId") as number | undefined) ?? null);
+	const revisionId = options?.revisionId ?? (mw.config.get("wgRevisionId") ?? null);
 
 	if (!options?.fresh && cachedLookup && cachedPage === page && cachedRevision === revisionId) {
 		return cachedLookup;

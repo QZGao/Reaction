@@ -17,7 +17,7 @@ function getNamespaceMap(): NamespaceMap {
 	if (!map || typeof map !== "object") {
 		return Object.create(null) as NamespaceMap;
 	}
-	return map as NamespaceMap;
+	return map;
 }
 
 /**
